@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ACTE Work-Based Learning Conference 2026 — AI Prompt Library</title>
+  <meta name="description" content="Copy-and-paste AI prompts for Work-Based Learning practitioners. Presented by Roger Rodriguez at the ACTE Work-Based Learning Conference 2026." />
+  <style>
+    :root {
+      --navy: #14213d;
+      --navy-light: #1f2f5c;
+      --navy-dark: #0e1a30;
+      --gold: #c9a227;
+      --gold-light: #e0bb47;
+      --gold-soft: #fdf6e3;
+      --cream: #faf8f3;
+      --white: #ffffff;
+      --text: #1f2937;
+      --text-muted: #5b6473;
+      --border: #e5e7eb;
+      --shadow-sm: 0 1px 2px rgba(20, 33, 61, 0.06);
+      --shadow-md: 0 4px 12px rgba(20, 33, 61, 0.08);
+      --shadow-lg: 0 10px 30px rgba(20, 33, 61, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background: var(--cream);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---------- Header ---------- */
+    header.site-header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: var(--white);
+      padding: 56px 24px 64px;
+      position: relative;
+      border-bottom: 6px solid var(--gold);
+    }
+
+    header.site-header::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -6px;
+      height: 6px;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      font-weight: 700;
+      margin-bottom: 14px;
+      padding: 6px 14px;
+      border: 1px solid rgba(224, 187, 71, 0.4);
+      border-radius: 999px;
+      background: rgba(224, 187, 71, 0.08);
+    }
+
+    h1.site-title {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 700;
+      margin: 0 0 10px;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+
+    .site-subtitle {
+      font-size: clamp(15px, 1.6vw, 17px);
+      color: rgba(255, 255, 255, 0.82);
+      margin: 0 0 22px;
+      font-weight: 400;
+    }
+
+    .presenter {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--white);
+    }
+
+    .presenter strong {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .presenter .dot {
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--gold-light);
+      display: inline-block;
+    }
+
+    /* ---------- Main ---------- */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    .intro {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 18px 22px;
+      margin-bottom: 36px;
+      font-size: 15px;
+      color: var(--text-muted);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .intro strong { color: var(--navy); }
+
+    .intro code {
+      background: var(--gold-soft);
+      color: var(--navy);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-family: "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    /* Quick nav */
+    nav.quick-nav {
+      margin-bottom: 36px;
+    }
+
+    .quick-nav-title {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .quick-nav ol {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      counter-reset: nav-counter;
+    }
+
+    .quick-nav li {
+      counter-increment: nav-counter;
+    }
+
+    .quick-nav a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--navy);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    .quick-nav a:hover {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quick-nav a::before {
+      content: counter(nav-counter);
+      flex: 0 0 26px;
+      height: 26px;
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .quick-nav li.bonus a::before {
+      background: var(--gold);
+      color: var(--navy);
+      content: "★";
+    }
+
+    /* ---------- Prompt cards ---------- */
+    .prompt-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 28px;
+      overflow: hidden;
+      scroll-margin-top: 24px;
+    }
+
+    .prompt-card.bonus {
+      border-color: var(--gold);
+      box-shadow: 0 4px 16px rgba(201, 162, 39, 0.18);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 22px 26px 18px;
+      background: linear-gradient(180deg, #fbfaf6 0%, var(--white) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .prompt-card.bonus .card-header {
+      background: linear-gradient(180deg, var(--gold-soft) 0%, var(--white) 100%);
+    }
+
+    .card-title-group {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-number {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .prompt-card.bonus .card-number {
+      color: var(--navy);
+      background: var(--gold);
+      padding: 3px 10px;
+      border-radius: 4px;
+      letter-spacing: 1.5px;
+    }
+
+    .card-title {
+      font-size: clamp(18px, 2vw, 22px);
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0;
+      letter-spacing: -0.3px;
+      line-height: 1.3;
+    }
+
+    .copy-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .copy-btn:hover {
+      background: var(--navy-light);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .copy-btn:active { transform: translateY(0); }
+
+    .copy-btn.copied {
+      background: #1a7a3e;
+    }
+
+    .copy-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .prompt-body {
+      padding: 22px 26px 26px;
+    }
+
+    .prompt-text {
+      background: #f8f8f4;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 22px;
+      font-family: "SF Mono", Menlo, Consolas, "Courier New", monospace;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      margin: 0;
+      max-height: 460px;
+      overflow-y: auto;
+    }
+
+    .prompt-text::-webkit-scrollbar { width: 8px; }
+    .prompt-text::-webkit-scrollbar-track { background: transparent; }
+    .prompt-text::-webkit-scrollbar-thumb {
+      background: #d1d5db;
+      border-radius: 4px;
+    }
+
+    /* ---------- Footer ---------- */
+    footer.site-footer {
+      background: var(--navy-dark);
+      color: rgba(255, 255, 255, 0.7);
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 13px;
+      border-top: 4px solid var(--gold);
+    }
+
+    footer.site-footer strong { color: var(--gold-light); }
+
+    /* ---------- Toast ---------- */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy);
+      color: var(--white);
+      padding: 12px 22px;
+      border-radius: 8px;
+      box-shadow: var(--shadow-lg);
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast svg { width: 16px; height: 16px; color: var(--gold-light); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 600px) {
+      header.site-header { padding: 40px 20px 48px; }
+      main { padding: 32px 16px 60px; }
+      .card-header {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 18px 20px 16px;
+      }
+      .copy-btn { justify-content: center; }
+      .prompt-body { padding: 18px 20px 22px; }
+      .prompt-text { padding: 16px 18px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="eyebrow">AI Prompt Library</span>
+      <h1 class="site-title">ACTE Work-Based Learning Conference 2026</h1>
+      <p class="site-subtitle">Ready-to-use AI prompts for workforce &amp; apprenticeship research</p>
+      <div class="presenter">
+        Presented by <strong>Roger Rodriguez</strong> <span class="dot"></span> <span>Miami EdTech</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <div class="intro">
+      <strong>How to use:</strong> Click the <em>Copy</em> button on any card to copy the full prompt to your clipboard, then paste it into your favorite AI tool (ChatGPT, Claude, Gemini, etc.). Replace bracketed placeholders like <code>[INSERT ZIP CODE]</code> with your own information before running the prompt.
+    </div>
+
+    <nav class="quick-nav" aria-label="Prompt list">
+      <div class="quick-nav-title">Jump to a prompt</div>
+      <ol>
+        <li><a href="#prompt-1">Find On-Demand Occupations</a></li>
+        <li><a href="#prompt-2">Find Registered Apprenticeship Sponsors</a></li>
+        <li><a href="#prompt-3">Find Employer Partners</a></li>
+        <li class="bonus"><a href="#prompt-4">Bonus: Pre-Apprenticeship Funding</a></li>
+      </ol>
+    </nav>
+
+    <!-- Prompt 1 -->
+    <article class="prompt-card" id="prompt-1">
+      <div class="card-header">
+        <div class="card-title-group">
+          <span class="card-number">Prompt 1</span>
+          <h2 class="card-title">Find On-Demand Occupations</h2>
+        </div>
+        <button class="copy-btn" data-target="prompt-text-1" aria-label="Copy prompt 1">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="btn-label">Copy prompt</span>
+        </button>
+      </div>
+      <div class="prompt-body">
+<pre class="prompt-text" id="prompt-text-1">Act as a labor market research analyst.
+
+I want you to find the most in-demand occupations in my ZIP code: [INSERT ZIP CODE]
+
+Use current labor market data from reliable sources such as:
+- O*NET
+- CareerOneStop
+- Lightcast/Burning Glass if available
+- U.S. Bureau of Labor Statistics
+- Local workforce board data
+- Indeed, LinkedIn, ZipRecruiter, or other job posting sources
+
+Analyze demand based on:
+1. Number of job postings near my ZIP code
+2. Projected job growth
+3. Median wage
+4. Required education or training
+5. Whether the occupation is suitable for apprenticeship feeders from pre-apprenticeship
+6. Top employers hiring for this role
+7. Skills and certifications most commonly requested
+
+Return the results in a ranked table with these columns:
+
+Rank | Occupation | O*NET Code | Demand Level | Job Postings Evidence | Median Wage | Training Needed | Pre-apprenticeship Fit | Top Hiring Employers | Why This Occupation Matters
+
+Be specific to ZIP code [INSERT ZIP CODE] and include nearby cities/counties if needed.</pre>
+      </div>
+    </article>
+
+    <!-- Prompt 2 -->
+    <article class="prompt-card" id="prompt-2">
+      <div class="card-header">
+        <div class="card-title-group">
+          <span class="card-number">Prompt 2</span>
+          <h2 class="card-title">Find Registered Apprenticeship Program Sponsors</h2>
+        </div>
+        <button class="copy-btn" data-target="prompt-text-2" aria-label="Copy prompt 2">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="btn-label">Copy prompt</span>
+        </button>
+      </div>
+      <div class="prompt-body">
+<pre class="prompt-text" id="prompt-text-2">Act as a registered apprenticeship research analyst.
+
+I want you to find Registered Apprenticeship Program sponsors near my ZIP code for a specific group of occupations.
+
+My ZIP code is: [INSERT ZIP CODE]
+My state is: [STATE]
+Target occupations: [OCCUPATION TITLE, ONET]
+
+Search only for official or highly reliable sources, including:
+- Apprenticeship.gov Partner Finder
+- U.S. Department of Labor apprenticeship data
+- State apprenticeship agency websites
+- State workforce agency websites
+- Local workforce boards
+- Community college or technical college apprenticeship pages
+- Employer or union apprenticeship pages
+- Registered apprenticeship sponsor directories
+
+For each sponsor you find, provide:
+1. Sponsor name
+2. Program name, if different
+3. City and state
+4. Sponsor type, such as employer, union, intermediary, college, nonprofit, workforce board, or government agency
+5. Contact information, including website, email, phone number, or contact form
+6. Source link
+7. Notes on why this sponsor matches the target occupation
+
+Rules:
+- Include only Registered Apprenticeship Program sponsors or official Registered Apprenticeship programs.
+- Do not include general training providers unless they are explicitly tied to a Registered Apprenticeship Program.
+- Prioritize sponsors in my state first, then ZIP.
+- If an occupation title has multiple names, search related titles and synonyms.
+- Clearly separate confirmed matches from possible matches.
+- Cite every source.
+- Do not guess sponsor status. If status is unclear, say "status unclear."
+
+Output format:
+
+A. Best confirmed matches near my ZIP code
+Use a table with the columns: Sponsor | Occupation | City/State | Distance | Sponsor Type | Contact | Source | Match Notes
+
+B. Possible matches that need verification
+Use the same table format.
+
+C. Search terms used
+List the exact searches and occupation synonyms used.</pre>
+      </div>
+    </article>
+
+    <!-- Prompt 3 -->
+    <article class="prompt-card" id="prompt-3">
+      <div class="card-header">
+        <div class="card-title-group">
+          <span class="card-number">Prompt 3</span>
+          <h2 class="card-title">Find Employer Partners That Can Benefit from a Pipeline</h2>
+        </div>
+        <button class="copy-btn" data-target="prompt-text-3" aria-label="Copy prompt 3">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="btn-label">Copy prompt</span>
+        </button>
+      </div>
+      <div class="prompt-body">
+<pre class="prompt-text" id="prompt-text-3">Act as a labor market research analyst and workforce development strategist.
+
+I want you to identify employers near a specific ZIP code that are likely to need talent pipelines, apprenticeship programs, pre-apprenticeship programs, or work-based learning partnerships.
+
+ZIP code: [INSERT ZIP CODE]
+Search radius: [INSERT RADIUS, e.g. 25 miles, 50 miles, 100 miles]
+Target industries: [INSERT INDUSTRIES OR "all high-demand industries"]
+Target occupations: [INSERT OCCUPATIONS OR "all occupations with hiring demand"]
+
+Your goal is to find employers that show evidence of at least one of the following:
+
+1. Current hiring need
+- Active job postings
+- Repeated postings for the same roles
+- Hard-to-fill roles
+- Entry-level or mid-skill roles with training potential
+- Roles requiring certifications, licenses, or technical skills
+
+2. Retiring or aging workforce risk
+- Industries known to have older workforces
+- Employers in sectors with retirement-driven replacement demand
+- Skilled trades, manufacturing, utilities, healthcare, transportation, public sector, or aviation roles
+- Any public statements about workforce succession, retirements, or talent shortages
+
+3. Industry expansion or growth
+- Employers expanding locations, facilities, production, contracts, services, or headcount
+- Companies receiving grants, economic development incentives, public contracts, or capital investments
+- Hospitals, infrastructure projects, clean energy projects, construction activity, logistics hubs, manufacturing expansions, or tech growth
+
+4. Workforce development fit
+- Employers already connected to apprenticeships, internships, workforce boards, community colleges, technical colleges, unions, chambers, or sector partnerships
+- Employers likely to benefit from registered apprenticeship, pre-apprenticeship, or customized training
+
+Use only reliable sources, including:
+- Employer career pages
+- LinkedIn Jobs
+- Indeed or other job boards, only as supporting evidence
+- State labor market information
+- Local workforce board reports
+- Economic development announcements
+- Chamber of commerce employer lists
+- County/city business expansion announcements
+- WARN notices, where relevant
+- Apprenticeship.gov
+- U.S. Department of Labor apprenticeship data
+- State apprenticeship agency websites
+- Community college or technical college employer partnership pages
+- Industry association reports
+- News articles from credible local or industry sources
+
+For each employer, provide:
+1. Employer name
+2. Industry
+3. City and state
+4. Evidence of hiring demand
+5. Evidence of retiring workforce risk, if available
+6. Evidence of expansion or industry growth, if available
+7. Target occupations they likely need to fill
+8. Why this employer is a strong work-based learning prospect
+9. Possible program fit:
+   - Registered apprenticeship
+   - Pre-apprenticeship partnership
+   - On-the-job training reimbursement
+10. Contact information:
+   - Website
+   - Careers page
+   - HR/recruiting contact, if available
+   - Workforce or community relations contact, if available
+11. Source links
+12. Confidence score from 1–5:
+   - 5 = very strong evidence of need
+   - 4 = strong evidence
+   - 3 = moderate evidence
+   - 2 = weak but plausible evidence
+   - 1 = insufficient evidence
+
+Prioritize employers that meet at least two of the following:
+- Hiring now
+- In an industry with known workforce shortages
+- Likely to face retirement/succession challenges
+- Expanding operations
+- Already connected to workforce development or education partners
+- Employs occupations that can be trained through apprenticeship or work-based learning
+
+Exclude:
+- Employers with no evidence of hiring, expansion, workforce shortage, or training need
+- Staffing agencies, unless they operate employer-led training programs
+- Companies with only executive/professional roles and no clear entry-level or technical workforce pipeline need
+- Unverified business directory listings with no supporting evidence
+
+Output format:
+Provide a table with the following columns:
+Employer | Industry | Location | Evidence of Need | Target Occupations | Workforce Program Fit | Contact | Sources | Confidence Score</pre>
+      </div>
+    </article>
+
+    <!-- Prompt 4 (Bonus) -->
+    <article class="prompt-card bonus" id="prompt-4">
+      <div class="card-header">
+        <div class="card-title-group">
+          <span class="card-number">★ Bonus Prompt</span>
+          <h2 class="card-title">Find Funding for Pre-Apprenticeship</h2>
+        </div>
+        <button class="copy-btn" data-target="prompt-text-4" aria-label="Copy bonus prompt">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="btn-label">Copy prompt</span>
+        </button>
+      </div>
+      <div class="prompt-body">
+<pre class="prompt-text" id="prompt-text-4">Act as a grant research analyst and workforce funding strategist.
+
+I want you to find grants, workforce training funds, and apprenticeship-related funding opportunities available for ZIP code: [INSERT ZIP CODE]
+
+Only include opportunities where the official source explicitly uses the term:
+- "pre-apprenticeship"
+- "pre apprenticeship"
+- "youth pre-apprenticeship"
+- "registered pre-apprenticeship"
+- "quality pre-apprenticeship"
+- "pre-apprenticeship program"
+- "pre-apprenticeship training"
+- "pre-apprenticeship to registered apprenticeship pathway"
+
+If the official source does not use one of these terms, exclude it.
+
+Search for funding from:
+
+1. Federal sources
+- U.S. Department of Labor
+- Apprenticeship.gov
+- Grants.gov
+- Workforce Innovation and Opportunity Act-related notices
+- YouthBuild
+- Job Corps partnerships
+- U.S. Department of Education
+- Department of Transportation, Energy, Commerce, or HHS when relevant
+
+2. State sources
+- State workforce agency
+- State apprenticeship office
+- State department of education
+- State economic development agency
+- State community college or technical education funding
+- State career and technical education funding
+- State youth apprenticeship or school-to-work funding
+
+3. Local/regional sources
+- Local workforce development board
+- County government
+- City government
+- School district workforce/career pathway initiatives
+- Community foundations
+- Employer-led workforce grants
+- Sector partnership grants
+
+The ZIP code is: [INSERT ZIP CODE]
+
+For each funding opportunity, analyze:
+- Name of grant or funding program
+- Funding source
+- Federal, state, or local level
+- Who is eligible to apply
+- Whether pre-apprenticeship is explicitly eligible
+- Exact official language proving pre-apprenticeship eligibility
+- Whether a registered apprenticeship sponsor partnership is required
+- Whether K-12 schools, school districts, CTE programs, or youth-serving organizations are eligible
+- Target populations served
+- Priority industries or occupations
+- Maximum award amount, if available
+- Match requirement, if any
+- Application deadline
+- Current status: open, upcoming, closed, recurring, or high-probability reopening
+- Official source link
+- Why this grant fits the ZIP code and surrounding region
+
+Return the results in a ranked table with these columns:
+
+Rank | Grant/Funding Program | Source | Level | Status | Official Pre-Apprenticeship Language | K-12 Eligible? | Pre-Apprenticeship Eligible? | RAP Sponsor Partnership Required? | Target Population | Priority Industries | Estimated Funding | Deadline | Fit for ZIP Code [INSERT ZIP CODE]
+
+After the table, give me:
+1. The top 3 grants I should pursue first
+2. Which funds are best for launching a new K-12 pre-apprenticeship program
+3. Which funds are best for expanding an existing pre-apprenticeship program
+4. Which opportunities require a registered apprenticeship sponsor partnership
+5. Which opportunities are best for youth, high school students, CTE students, or out-of-school youth
+6. A recommended funding strategy combining federal, state, and local sources
+7. A short outreach email to the local workforce board asking specifically about pre-apprenticeship funding
+8. A short grant proposal paragraph explaining why ZIP code [INSERT ZIP CODE] needs a K-12 pre-apprenticeship pathway
+
+Important rules:
+- Use only current and official sources.
+- Prioritize grants that are open, upcoming, recurring, or have a high probability of reopening.
+- If the grant is closed, include it only if it is recurring or historically reopened.
+- Do not include general WIOA, apprenticeship, workforce, CTE, or youth grants unless the official source explicitly mentions pre-apprenticeship.
+- Before including any opportunity, quote the official sentence or phrase where "pre-apprenticeship" or an accepted variation appears.
+- If you cannot find the phrase in the official source, do not include the opportunity.</pre>
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>ACTE Work-Based Learning Conference 2026</strong><br>
+      Presented by Roger Rodriguez &middot; Miami EdTech
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="toast-text">Prompt copied to clipboard</span>
+  </div>
+
+  <script>
+    (function () {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toast.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      async function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (e) {
+            return fallbackCopy(text);
+          }
+        }
+        return fallbackCopy(text);
+      }
+
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const targetId = btn.getAttribute('data-target');
+          const target = document.getElementById(targetId);
+          if (!target) return;
+          const text = target.textContent;
+          const ok = await copyText(text);
+          const label = btn.querySelector('.btn-label');
+          const original = label.textContent;
+          if (ok) {
+            btn.classList.add('copied');
+            label.textContent = 'Copied!';
+            showToast('Prompt copied to clipboard');
+          } else {
+            label.textContent = 'Press Ctrl+C';
+            showToast('Copy failed — please copy manually');
+          }
+          setTimeout(() => {
+            btn.classList.remove('copied');
+            label.textContent = original;
+          }, 1800);
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>
